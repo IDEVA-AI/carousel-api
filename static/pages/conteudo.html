@@ -117,7 +117,7 @@ async function loadDnaModules() {
     area.innerHTML = Object.entries(data).map(([key, content]) => `
       <div class="card" style="cursor:default;margin-bottom:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;cursor:pointer;" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
-          <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;">${DNA_LABELS[key] || key}</div>
+          <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 24;font-size:17px;font-weight:400;letter-spacing:-.008em;">${DNA_LABELS[key] || key}</div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="badge badge-ok">dna/${key}.py</span>
           </div>
@@ -126,7 +126,7 @@ async function loadDnaModules() {
           <textarea id="dna_${key}" rows="15" class="fi fi-mono" style="font-size:11px;line-height:1.7;padding:16px;">${esc(content)}</textarea>
           <div style="display:flex;gap:8px;margin-top:8px;">
             <button class="btn btn-gold" onclick="saveDnaModule('${key}')">Salvar ${DNA_LABELS[key] || key}</button>
-            <span id="dnaStatus_${key}" style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);padding-top:10px;"></span>
+            <span id="dnaStatus_${key}" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);padding-top:10px;"></span>
           </div>
         </div>
       </div>
@@ -190,7 +190,7 @@ function renderItems() {
 
     return `<div class="card" style="cursor:default;margin-bottom:16px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;cursor:pointer;" onclick="toggleItem(this)">
-        <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;">${esc(title.slice(0,60))}</div>
+        <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 24;font-size:17px;font-weight:400;letter-spacing:-.008em;">${esc(title.slice(0,60))}</div>
         <div style="display:flex;align-items:center;gap:12px;">
           <span class="badge badge-wait">${currentTipo}</span>
           <span style="color:var(--muted);font-size:14px;">&#9660;</span>
@@ -202,7 +202,7 @@ function renderItems() {
           <button class="btn btn-gold" onclick="saveItem(${idx})">Salvar</button>
           <button class="btn btn-outline" style="color:#e85050;border-color:#e85050;" onclick="deleteItem(${idx})">Deletar</button>
         </div>
-        <div id="itemStatus${idx}" style="margin-top:8px;font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);"></div>
+        <div id="itemStatus${idx}" style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);"></div>
       </div>
     </div>`;
   }).join('');

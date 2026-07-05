@@ -183,7 +183,9 @@ def _post_agendado(carrossel: dict, estilo: str, visual: str):
             "total_slides": len(pngs),
             "media_id": post_result.get("media_id", ""),
             "permalink": post_result.get("permalink", ""),
-            "caption": caption[:200],
+            "caption": caption,
+            "caption_preview": caption[:200],
+            "carrossel_json": carrossel,
             "preview": previews[0] if previews else "",
             "status": "publicado",
         })

@@ -4,7 +4,7 @@ Este arquivo instrui o Claude Code sobre a arquitetura e convenções deste proj
 
 ## O que é este projeto
 
-API local que gera carrosseis de Instagram prontos para postar. Recebe um tema, chama o Claude Code CLI para gerar o copy com DNA de marca fixo, busca imagem de fundo no Unsplash, renderiza os slides em HTML via Playwright e devolve PNGs 1080×1440px.
+API local que gera carrosseis de Instagram prontos para postar. Recebe um tema, chama o Claude Code CLI para gerar o copy com DNA de marca fixo, busca imagem de fundo no Unsplash, renderiza feed em HTML via Playwright e devolve PNGs 1080×1440px; stories usam 1080×1920px.
 
 ## Stack
 
@@ -76,8 +76,10 @@ GET /baixar
 
 ## Design system dos slides
 
-- **Cores:** `--ink #0e0c0a`, `--paper #f4f0e8`, `--gold #b8873a`, `--gold-light #e8d5b0`
-- **Fontes:** Fraunces (display, 900/700), DM Mono (monospace), DM Sans (corpo)
+- **Padrão atual:** `operacional_mix` + `editorial` (Cartografia Sistêmica em Grafite)
+- **Cores:** `--ink #1F252C`, `--paper #EEF3F6`, `--warm-gray #878C91`, `--blood #4D1E25`, `--rust #7B171D`, `--gold #C62127`
+- **Fontes:** Cormorant Garamond / Libre Baskerville (headline editorial), Inter / IBM Plex Sans (corpo, labels e sistema)
+- **Legado:** os temas dark/light/ferrugem antigos ainda existem, mas não são o padrão de novos carrosséis.
 - **Padding:** 88px top, 100px lados, 80px bottom
 - **Cover headline:** `.cover-h` — 108px, máx 5 palavras
 - **h2:** 112px para slides de impacto (hook)

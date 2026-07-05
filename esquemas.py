@@ -11,13 +11,13 @@ import math
 from visuals import COLORS
 
 def _c(theme: str) -> dict:
-    return COLORS.get(theme, COLORS["dark"])
+    return COLORS.get(theme, COLORS["operacional"])
 
 
 # ─── COVER: REDE ABSTRATA ────────────────────────────────────────────────────
 # Nós conectados — "mapa de sistema". Posições determinísticas via seed.
 
-def esquema_cover(data: dict, theme: str = "dark") -> str:
+def esquema_cover(data: dict, theme: str = "operacional") -> str:
     c = _c(theme)
     headline = data.get("headline", "")
     seed = len(headline) % 7 + 3
@@ -54,7 +54,7 @@ def esquema_cover(data: dict, theme: str = "dark") -> str:
 # ─── HOOK: FUNIL ─────────────────────────────────────────────────────────────
 # Linhas convergentes — tensão estreitando pro insight.
 
-def esquema_hook(data: dict, theme: str = "dark") -> str:
+def esquema_hook(data: dict, theme: str = "operacional") -> str:
     c = _c(theme)
 
     return f"""<svg class="vis" viewBox="0 0 1080 1440" xmlns="http://www.w3.org/2000/svg">
@@ -83,7 +83,7 @@ def esquema_hook(data: dict, theme: str = "dark") -> str:
 # ─── CORPO: FRAMEWORK BOX ───────────────────────────────────────────────────
 # Retângulo estruturado com divisões internas — "pensamento organizado".
 
-def esquema_corpo(data: dict, theme: str = "dark") -> str:
+def esquema_corpo(data: dict, theme: str = "operacional") -> str:
     c = _c(theme)
     body = data.get("body", "")
     sections = max(2, min(4, body.count("\n") + 1))
@@ -134,7 +134,7 @@ def _parse_numero(numero: str) -> float | None:
     return None
 
 
-def esquema_dado(data: dict, theme: str = "dark") -> str:
+def esquema_dado(data: dict, theme: str = "operacional") -> str:
     c = _c(theme)
     numero = data.get("numero", "")
     pct = _parse_numero(numero)
@@ -184,7 +184,7 @@ def esquema_dado(data: dict, theme: str = "dark") -> str:
 # ─── VERSUS: COMPARAÇÃO VISUAL ──────────────────────────────────────────────
 # Dois retângulos — vazio (errado) vs preenchido (certo). Peso visual diferente.
 
-def esquema_versus(data: dict, theme: str = "dark") -> str:
+def esquema_versus(data: dict, theme: str = "operacional") -> str:
     c = _c(theme)
 
     return f"""<svg class="vis" viewBox="0 0 1080 1440" xmlns="http://www.w3.org/2000/svg">
@@ -214,7 +214,7 @@ def esquema_versus(data: dict, theme: str = "dark") -> str:
 # ─── DIAGNOSTICO: FLOWCHART VERTICAL ─────────────────────────────────────────
 # Nós numerados fluindo pra baixo → diamante de conclusão.
 
-def esquema_diagnostico(data: dict, theme: str = "dark") -> str:
+def esquema_diagnostico(data: dict, theme: str = "operacional") -> str:
     c = _c(theme)
     itens = data.get("itens", [])[:3]
     n = max(1, len(itens))
@@ -261,7 +261,7 @@ def esquema_diagnostico(data: dict, theme: str = "dark") -> str:
 # ─── CTA: SETA CURVA ─────────────────────────────────────────────────────────
 # Caminho curvo apontando pra frente — "avance, tome ação".
 
-def esquema_cta(data: dict, theme: str = "dark") -> str:
+def esquema_cta(data: dict, theme: str = "operacional") -> str:
     c = _c(theme)
 
     return f"""<svg class="vis" viewBox="0 0 1080 1440" xmlns="http://www.w3.org/2000/svg">

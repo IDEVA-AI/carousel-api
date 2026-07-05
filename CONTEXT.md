@@ -2,7 +2,7 @@
 
 ## 1. Visão geral
 
-API Python (FastAPI) que automatiza produção de conteúdo para Instagram. Gera carrosseis (1080×1440) e formatos alternativos (tweet 1080×1080, feed single 1080×1440, story 1080×1920) a partir de um tema ou trending topic, usando Claude (CLI/bridge/SDK) ancorado no DNA de marca de Julio Carvalho. Renderiza slides HTML→PNG via Playwright, publica no Instagram Graph API, agenda posts (APScheduler) e roda automações de DM, comentários, lead scoring e analytics. Interface web em `static/index.html` + `static/pages/`.
+API Python (FastAPI) que automatiza produção de conteúdo para Instagram. Gera carrosseis/feed (1080×1440) e stories (1080×1920) a partir de um tema ou trending topic, usando Claude (CLI/bridge/SDK) ancorado no DNA de marca de Julio Carvalho. Renderiza slides HTML→PNG via Playwright, publica no Instagram Graph API, agenda posts (APScheduler) e roda automações de DM, comentários, lead scoring e analytics. Interface web em `static/index.html` + `static/pages/`.
 
 ## 2. Stack & dependências
 
@@ -20,8 +20,8 @@ API Python (FastAPI) que automatiza produção de conteúdo para Instagram. Gera
 Não há ORM/DB — persistência é 100% JSON em disco (`historico/` ou volume `/app/historico`).
 
 **Pydantic (request models em `server.py`):**
-- `GerarRequest { tema:str, slides:int 5-10=7, pilar:str="auto", avatar_url:str?, estilo:str="dark" }`
-- `RenderizarRequest { carrossel_json:dict, avatar_url:str?, estilo:str="dark", foto_url:str?, visual:str="none" }`
+- `GerarRequest { tema:str, slides:int 5-10=7, pilar:str="auto", avatar_url:str?, estilo:str="operacional_mix" }`
+- `RenderizarRequest { carrossel_json:dict, avatar_url:str?, estilo:str="operacional_mix", foto_url:str?, visual:str="editorial" }`
 
 **Schema do carrossel (JSON, `generator.CAROUSEL_SCHEMA`):**
 ```
@@ -64,7 +64,7 @@ Tipos de slide: `cover`, `hook`, `corpo`, `dado`, `quote`, `versus`, `diagnostic
 - `POST /pipeline/preview` → etapas 1-5 sem postar
 
 **Formatos alternativos:**
-- `POST /api/post/render` (formato: tweet | feed_single | story) · `GET /api/post/formatos`
+- `POST /api/post/render` (formato: feed_single | story | story_editorial) · `GET /api/post/formatos`
 
 **Instagram Graph:**
 - `GET /api/instagram/profile` · `/media` · `/quota`
@@ -99,7 +99,7 @@ Tipos de slide: `cover`, `hook`, `corpo`, `dado`, `quote`, `versus`, `diagnostic
 - `gerar_copy()` escolhe backend em ordem: CLI → bridge HTTP → anthropic SDK. Prompt = `SYSTEM_PROMPT + tema + num_slides + pilar + CAROUSEL_SCHEMA`. Modelo: `sonnet` no CLI, `claude-sonnet-4-6` no SDK.
 - `buscar_imagem_unsplash()` baixa e embute como `data:` base64 (garante render Playwright).
 - `buscar_panoramica_unsplash()` busca landscape, redimensiona a `1080*N × 1440` e fatia em N slides contínuos (Pillow).
-- `gerar_carrossel_completo()` injeta `QUERY_SUFFIX` por estilo (`dark`, `light`, `ferrugem`, `misto`, `tricolor`).
+- `gerar_carrossel_completo()` injeta `QUERY_SUFFIX` por estilo. O padrão é `operacional_mix`; `dark`, `light`, `ferrugem`, `misto` e `tricolor` ficam como legados/variações manuais.
 
 ### `pipeline.py` — orquestração de 7 etapas
 1. `etapa_tema` → `trending.buscar_tema`
@@ -128,10 +128,10 @@ Fluxo carousel: `_create_image_container` (1 por imagem) → `_wait_container_re
 `render_slides()` roda `asyncio.run` em `ThreadPoolExecutor(max_workers=1)` — isola do event loop FastAPI. Playwright Chromium, viewport 1080×1440, `networkidle` + 800ms para fontes Google. Empacota ZIP em memória + base64 previews.
 
 ### `slide_builder.py` / `post_builder.py` / `visuals.py` / `esquemas.py`
-Design system fechado: tokens tipográficos T1..T3/B1/L1, paleta `--ink/--paper/--gold`, fontes Fraunces + DM Mono + DM Sans, film grain SVG, vignette. Cada tipo de slide = função que recebe `(data, imagem_url, avatar_url, theme)` e retorna string HTML. `post_builder.FORMAT_BUILDERS` com `tweet` (1080²), `feed_single` (1080×1440), `story` (1080×1920). `visuals.COLORS` por tema. `esquemas.py` gera SVGs decorativos (rede, funil, gauge, flowchart, seta curva).
+Design system fechado: padrão novo `operacional_mix` + `editorial`, baseado em Cartografia Sistêmica em Grafite (`jkarvin/_STYLESPEC.md`). Paleta principal: grafite `#1F252C`, platinum `#EEF3F6`, cinza técnico `#878C91`, bordeaux `#4D1E25`, vinho `#7B171D`, vermelho cirúrgico `#C62127`. Fontes: Cormorant Garamond / Libre Baskerville para pensamento editorial; Inter / IBM Plex Sans para corpo, labels e sistema. Os temas antigos dark/light/ferrugem ficam como legado manual. Cada tipo de slide = função que recebe `(data, imagem_url, avatar_url, theme)` e retorna string HTML. `post_builder.FORMAT_BUILDERS` com `feed_single` (1080×1440), `story` e `story_editorial` (1080×1920). `visuals.COLORS` por tema. `esquemas.py` gera SVGs decorativos (rede, funil, gauge, flowchart, seta curva).
 
 ### `scheduler.py`
-`BackgroundScheduler` + `CronTrigger` em BR_TZ. 3 jobs default (09/13/18h, estilos dark/light/ferrugem). `start_scheduler` é idempotente (shutdown+recreate sob `_lock`). Cada job chama `pipeline.executar_pipeline` e loga em `schedule-log.json`.
+`BackgroundScheduler` + `CronTrigger` em BR_TZ. 3 jobs default (09/13/18h) usando `operacional_mix/editorial`, com uma variação `operacional_light/esquema` no meio do dia. `start_scheduler` é idempotente (shutdown+recreate sob `_lock`). Cada job chama `pipeline.executar_pipeline` e loga em `schedule-log.json`.
 
 ### `automation/`
 - `webhook.py` — verify_token + HMAC-SHA256 (`X-Hub-Signature-256`) com `INSTAGRAM_APP_SECRET`.
@@ -190,7 +190,7 @@ carousel-api/
 ├── generator.py           # LLM (CLI/bridge/SDK) + Unsplash + panorama
 ├── pipeline.py            # 7 etapas: tema→copy→render→caption→post→notify
 ├── trending.py            # pytrends + dedup + validação pilares
-├── post_builder.py        # Formatos: tweet, feed_single, story
+├── post_builder.py        # Formatos: feed_single, story, story_editorial
 ├── slide_builder.py       # HTML slides 1080×1440 (design system fechado)
 ├── visuals.py             # Paletas + SVG decorativos
 ├── esquemas.py            # Diagramas SVG (rede, funil, gauge, flow)

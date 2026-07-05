@@ -5,6 +5,49 @@ Ao editar slides, este arquivo é a fonte da verdade de design.
 
 ---
 
+## Padrão Atual
+
+O padrão oficial do gerador é **Cartografia Sistêmica em Grafite**, herdado do
+stylespec do `jkarv.in` e implementado no código como:
+
+```txt
+estilo: operacional_mix
+visual: editorial
+```
+
+Qualquer endpoint, pipeline ou render sem escolha explícita deve cair nesse
+padrão. Os temas antigos (`dark`, `light`, `ferrugem`) permanecem apenas como
+legado/variação manual, não como direção visual principal.
+
+### Paleta Oficial
+
+| Variável | Hex | Uso |
+|---|---:|---|
+| `--ink` | `#1F252C` | fundo grafite / plano principal |
+| `--paper` | `#EEF3F6` | texto claro / respiro platinum |
+| `--warm-gray` | `#878C91` | linhas técnicas, labels, metadados |
+| `--blood` | `#4D1E25` | sombra bordeaux / profundidade |
+| `--rust` | `#7B171D` | vinho institucional / tensão discreta |
+| `--gold` | `#C62127` | ponto crítico vermelho / intervenção |
+
+> O nome `--gold` segue existindo no CSS por compatibilidade, mas no tema
+> operacional ele representa o vermelho cirúrgico `#C62127`.
+
+### Tipografia Oficial
+
+| Uso | Fonte |
+|---|---|
+| Headline editorial | `Cormorant Garamond`, `Libre Baskerville` |
+| Corpo, labels e sistema | `Inter`, `IBM Plex Sans` |
+
+### Sensação
+
+Relatório confidencial, cartografia de decisão, diagnóstico cognitivo,
+operação invisível, precisão silenciosa. Vermelho sempre cirúrgico: linhas,
+pontos, progresso, underlines curtos e nós críticos.
+
+---
+
 ## Princípios
 
 1. **Estrutura antes de decoração.** Layout correto, tipografia certa, hierarquia clara — antes de qualquer elemento visual extra.
@@ -19,7 +62,10 @@ Ao editar slides, este arquivo é a fonte da verdade de design.
 
 ---
 
-## Paleta (tema dark — default)
+## Paleta Legada (tema dark antigo)
+
+Esta paleta é mantida para compatibilidade com carrosséis antigos. Não é mais o
+padrão de marca.
 
 | Variável        | Hex       | Uso                                      |
 |-----------------|-----------|------------------------------------------|

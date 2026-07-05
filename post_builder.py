@@ -3,8 +3,6 @@ post_builder.py — Formatos de postagem além do carrossel
 Cada formato tem dimensões, layout e propósito próprios.
 Não modifica slide_builder.py — são builders independentes.
 """
-from datetime import datetime
-
 # ─── CSS BASE COMPARTILHADO ──────────────────────────────────────────────────
 
 _FONT_LINK = '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">'
@@ -47,7 +45,7 @@ THEMES = {
 def _t(theme: str) -> dict:
     if theme == "operacional_mix":
         return THEMES["operacional"]
-    return THEMES.get(theme, THEMES["dark"])
+    return THEMES.get(theme, THEMES["operacional"])
 
 def _fonts(t: dict) -> tuple[str, str, str]:
     return (
@@ -57,80 +55,11 @@ def _fonts(t: dict) -> tuple[str, str, str]:
     )
 
 
-# ─── FORMATO: TWEET / QUOTE (1080×1080) ─────────────────────────────────────
+# ─── FORMATO: FEED SINGLE (1080×1440) ────────────────────────────────────────
 
-def build_tweet(data: dict, theme: str = "dark", avatar_url: str | None = None) -> str:
+def build_feed_single(data: dict, theme: str = "operacional", avatar_url: str | None = None) -> str:
     """
-    Formato tweet/quote — 1080×1080 quadrado.
-    data: { quote, author, handle, timestamp }
-    """
-    t = _t(theme)
-    headline_font, body_font, mono_font = _fonts(t)
-    quote = data.get("quote", "")
-    author = data.get("author", "Julio Carvalho")
-    handle = data.get("handle", "@j.karv")
-    ts = data.get("timestamp", datetime.now().strftime("%H:%M · %d %b %Y"))
-
-    avatar_html = f'<img src="{avatar_url}" style="width:100%;height:100%;object-fit:cover;">' if avatar_url else "J"
-
-    return f"""<!DOCTYPE html><html><head><meta charset="UTF-8">{_FONT_LINK}
-<style>
-*{{margin:0;padding:0;box-sizing:border-box;}}
-html,body{{width:1080px;height:1080px;overflow:hidden;background:{t['bg']};}}
-
-/* Grain */
-body::before{{content:'';position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0.22;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-size:128px 128px;mix-blend-mode:overlay;}}
-
-/* Vignette */
-body::after{{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;
-  background:radial-gradient(ellipse at center,transparent 40%,{t['bg']}80 100%);}}
-
-.post{{
-  width:1080px;height:1080px;display:flex;flex-direction:column;
-  padding:100px 96px;position:relative;z-index:2;
-}}
-.header{{display:flex;align-items:center;gap:20px;margin-bottom:auto;}}
-.avatar{{width:64px;height:64px;border-radius:50%;background:{t['gold']};
-  display:flex;align-items:center;justify-content:center;overflow:hidden;
-  font-family:{headline_font};font-size:26px;font-weight:500;color:{t['bg']};flex-shrink:0;}}
-.name{{font-family:{headline_font};font-size:24px;font-weight:500;color:{t['text']};}}
-.handle{{font-family:{mono_font};font-size:18px;color:{t['gold']};letter-spacing:0.03em;margin-top:2px;}}
-.quote{{
-  font-family:{headline_font};font-size:72px;font-weight:400;
-  line-height:1.12;letter-spacing:-0.03em;color:{t['text']};
-  margin:auto 0;max-width:900px;
-}}
-.footer{{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}}
-.timestamp{{font-family:{mono_font};font-size:18px;color:{t['muted']};letter-spacing:0.05em;}}
-.bar{{width:64px;height:4px;background:{t['gold']};}}
-.engagement{{display:flex;gap:40px;}}
-.eng-item{{font-family:{mono_font};font-size:16px;color:{t['muted']};}}
-.eng-num{{font-family:{headline_font};font-size:22px;font-weight:500;color:{t['text']};margin-right:6px;}}
-</style></head><body>
-<div class="post">
-  <div class="header">
-    <div class="avatar">{avatar_html}</div>
-    <div>
-      <div class="name">{author}</div>
-      <div class="handle">{handle}</div>
-    </div>
-  </div>
-  <div class="quote">{quote}</div>
-  <div class="bar"></div>
-  <div class="footer">
-    <div class="timestamp">{ts}</div>
-  </div>
-</div>
-</body></html>"""
-
-
-# ─── FORMATO: FEED SINGLE (1080×1350) ────────────────────────────────────────
-
-def build_feed_single(data: dict, theme: str = "dark", avatar_url: str | None = None) -> str:
-    """
-    Imagem única pra feed — 1080×1350 (4:5).
+    Imagem única pra feed — 1080×1440.
     data: { eyebrow, headline, body, author }
     """
     t = _t(theme)
@@ -183,7 +112,7 @@ body::after{{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;
 
 # ─── FORMATO: STORY (1080×1920) ──────────────────────────────────────────────
 
-def build_story(data: dict, theme: str = "dark", avatar_url: str | None = None) -> str:
+def build_story(data: dict, theme: str = "operacional", avatar_url: str | None = None) -> str:
     """
     Story — 1080×1920 (9:16).
     data: { headline, cta, body }
@@ -302,20 +231,18 @@ body::after{{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;
 # ─── DISPATCHER ──────────────────────────────────────────────────────────────
 
 FORMAT_BUILDERS = {
-    "tweet": build_tweet,
     "feed_single": build_feed_single,
     "story": build_story,
     "story_editorial": build_story_editorial,
 }
 
 FORMAT_DIMENSIONS = {
-    "tweet": (1080, 1080),
     "feed_single": (1080, 1440),
     "story": (1080, 1920),
     "story_editorial": (1080, 1920),
 }
 
-def build_post(formato: str, data: dict, theme: str = "dark", avatar_url: str | None = None) -> str:
+def build_post(formato: str, data: dict, theme: str = "operacional", avatar_url: str | None = None) -> str:
     """Gera HTML do post no formato especificado."""
     fn = FORMAT_BUILDERS.get(formato)
     if not fn:
@@ -323,13 +250,13 @@ def build_post(formato: str, data: dict, theme: str = "dark", avatar_url: str | 
     return fn(data, theme=theme, avatar_url=avatar_url)
 
 
-def render_post(formato: str, data: dict, theme: str = "dark", avatar_url: str | None = None) -> bytes:
+def render_post(formato: str, data: dict, theme: str = "operacional", avatar_url: str | None = None) -> bytes:
     """Gera HTML e renderiza como PNG."""
     from renderer import render_slides
     html = build_post(formato, data, theme, avatar_url)
 
     # Ajustar viewport do Playwright pra dimensão do formato
-    w, h = FORMAT_DIMENSIONS.get(formato, (1080, 1080))
+    w, h = FORMAT_DIMENSIONS.get(formato, (1080, 1440))
 
     import asyncio
     from playwright.async_api import async_playwright

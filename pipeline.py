@@ -197,15 +197,11 @@ def etapa_postar(pngs: list[bytes], caption: str, upload_base_url: str = "") -> 
     temp_dir = Path("/tmp/carousel-temp")
     temp_dir.mkdir(parents=True, exist_ok=True)
 
-    # PNG → JPEG (Instagram tem menos atrito com JPEG; preserva 1080x1440 3:4)
+    # PNG → JPEG (Instagram tem menos atrito com JPEG; preserva o padrão 1080x1440).
     from PIL import Image
     import io as _io
     def _para_jpeg(png: bytes) -> bytes:
         img = Image.open(_io.BytesIO(png)).convert("RGB")
-        # IG aceita no máximo 4:5 (1080x1350). Renderer entrega 1080x1440 (3:4).
-        # Redimensiona pra 1080x1350 mantendo Lanczos pra não distorcer texto.
-        if img.size == (1080, 1440):
-            img = img.resize((1080, 1350), Image.LANCZOS)
         buf = _io.BytesIO()
         img.save(buf, format="JPEG", quality=92)
         return buf.getvalue()
@@ -376,7 +372,9 @@ def executar_pipeline(
             "total_slides": len(pngs),
             "media_id": post_result.get("media_id", ""),
             "permalink": post_result.get("permalink", ""),
-            "caption": caption[:200],
+            "caption": caption,
+            "caption_preview": caption[:200],
+            "carrossel_json": carrossel,
             "preview": previews[0] if previews else "",
             "status": "publicado",
         })

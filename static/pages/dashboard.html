@@ -5,21 +5,21 @@
 <div style="display:flex;align-items:center;gap:20px;padding:24px;background:var(--dark2);border:1px solid var(--border);border-radius:8px;margin-bottom:24px;" id="igProfile">
   <div style="width:64px;height:64px;border-radius:50%;background:var(--dark3);overflow:hidden;flex-shrink:0;" id="igAvatar"></div>
   <div style="flex:1;">
-    <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;" id="igUsername">Carregando...</div>
-    <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);margin-top:2px;" id="igBio"></div>
+    <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 24;font-size:18px;font-weight:400;letter-spacing:-.01em;" id="igUsername">Carregando...</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-top:2px;" id="igBio"></div>
   </div>
   <div style="display:flex;gap:32px;">
     <div style="text-align:center;">
-      <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--paper);" id="igFollowers">—</div>
-      <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.1em;">SEGUIDORES</div>
+      <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 48;font-size:32px;font-weight:300;letter-spacing:-.018em;color:var(--paper);" id="igFollowers">—</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.1em;">SEGUIDORES</div>
     </div>
     <div style="text-align:center;">
-      <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--paper);" id="igFollowing">—</div>
-      <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.1em;">SEGUINDO</div>
+      <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 48;font-size:32px;font-weight:300;letter-spacing:-.018em;color:var(--paper);" id="igFollowing">—</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.1em;">SEGUINDO</div>
     </div>
     <div style="text-align:center;">
-      <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:900;color:var(--paper);" id="igPosts">—</div>
-      <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.1em;">POSTS</div>
+      <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 48;font-size:32px;font-weight:300;letter-spacing:-.018em;color:var(--paper);" id="igPosts">—</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.1em;">POSTS</div>
     </div>
   </div>
 </div>
@@ -108,19 +108,19 @@ async function loadMedia() {
         ${thumb ? `<img class="table-thumb" src="${thumb}" alt="" onerror="this.style.display='none'">` : '<div class="table-thumb" style="background:var(--dark3);"></div>'}
         <div style="flex:2;min-width:0;">
           <div style="font-size:13px;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${caption || 'Sem legenda'}</div>
-          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">${date}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;">${date}</div>
         </div>
         <div style="flex:0 0 80px;text-align:center;">
           <span class="badge badge-wait">${type}</span>
         </div>
         <div style="flex:0 0 100px;display:flex;gap:16px;justify-content:flex-end;">
           <div style="text-align:center;">
-            <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--paper);">${it.like_count || 0}</div>
-            <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);">LIKES</div>
+            <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 24;font-size:17px;font-weight:400;letter-spacing:-.008em;color:var(--paper);">${it.like_count || 0}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);">LIKES</div>
           </div>
           <div style="text-align:center;">
-            <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--paper);">${it.comments_count || 0}</div>
-            <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--muted);">COMENTS</div>
+            <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 24;font-size:17px;font-weight:400;letter-spacing:-.008em;color:var(--paper);">${it.comments_count || 0}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);">COMENTS</div>
           </div>
         </div>
       </div>`;
@@ -158,9 +158,9 @@ async function loadDashboard() {
         <div class="table-row" onclick="navigateTo('historico')">
           ${last.thumbnail ? `<img class="table-thumb" src="${last.thumbnail}" alt="">` : ''}
           <div style="flex:1">
-            <div style="font-family:'Fraunces',serif;font-size:15px;font-weight:700;">${last.titulo || 'Carrossel'}</div>
-            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);margin-top:4px;">${last.pilar || ''}</div>
-            <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px;">${last.total_slides} slides</div>
+            <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 24;font-size:17px;font-weight:400;letter-spacing:-.008em;">${last.titulo || 'Carrossel'}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);margin-top:4px;">${last.pilar || ''}</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px;">${last.total_slides} slides</div>
           </div>
         </div>`;
     } else {
@@ -184,8 +184,8 @@ async function runPreview() {
     res.innerHTML = `
       <div class="card" style="cursor:default">
         <div class="card-label">Preview gerado</div>
-        <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;margin-bottom:8px;">${d.titulo || ''}</div>
-        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:12px;">${d.pilar || ''}</div>
+        <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 24;font-size:17px;font-weight:400;letter-spacing:-.008em;margin-bottom:8px;">${d.titulo || ''}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin-bottom:12px;">${d.pilar || ''}</div>
         ${d.previews && d.previews[0] ? `<img src="${d.previews[0]}" style="width:100%;max-width:200px;border:1px solid var(--border);border-radius:4px;" alt="">` : ''}
       </div>`;
     res.style.display = 'block';

@@ -169,7 +169,7 @@ def postar_imagem(image_url: str, caption: str = "", max_retries: int = 3) -> di
     Posta uma única imagem no feed do Instagram (não carousel).
 
     Args:
-        image_url: URL pública da imagem (jpg/png, 1080x1080 ou 1080x1350 ou 1080x1440)
+        image_url: URL pública da imagem (jpg/png, feed 1080x1440 ou story 1080x1920)
         caption: Texto + hashtags
         max_retries: Tentativas em caso de erro
 

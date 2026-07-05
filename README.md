@@ -1,6 +1,16 @@
 # Gerador de Carrosseis — Julio Carvalho
 
-API local que transforma um tema em carrossel de Instagram pronto para postar. Gera o copy com IA usando seu DNA de marca, busca imagem de fundo no Unsplash e renderiza os slides em PNG 1080×1440px.
+API local que transforma um tema em carrossel de Instagram pronto para postar. Gera o copy com IA usando seu DNA de marca, busca imagem de fundo quando necessário e renderiza feed em PNG 1080×1440 e stories em 1080×1920.
+
+O padrão visual atual é **Cartografia Sistêmica em Grafite**:
+
+```txt
+estilo: operacional_mix
+visual: editorial
+```
+
+Esse padrão substitui o visual antigo dourado/creme. Ele usa grafite, platinum,
+linhas técnicas e vermelho cirúrgico, seguindo o style spec do `jkarv.in`.
 
 ---
 
@@ -154,7 +164,14 @@ carousel-api/
 
 ## Personalização
 
-**Mudar DNA da marca:** edite `dna.py` → variável `BRAND_DNA`.
+**Mudar DNA da marca:** edite os arquivos em `dna/`.
+
+**Mudar o visual padrão:** o padrão fica em `slide_builder.py`:
+
+```python
+DEFAULT_THEME = "operacional_mix"
+DEFAULT_VISUAL = "editorial"
+```
 
 **Mudar modelo:** em `generator.py` → `_gerar_via_cli()` → flag `--model sonnet` (opções: `haiku`, `sonnet`, `opus`).
 

@@ -7,7 +7,7 @@
 
 <!-- LIGHTBOX -->
 <div id="histLightbox" style="display:none;position:fixed;inset:0;background:rgba(14,12,10,.95);z-index:1000;align-items:center;justify-content:center;flex-direction:column;gap:20px;" onclick="closeHistLb(event)">
-  <div style="position:absolute;top:20px;right:28px;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);cursor:pointer;" onclick="closeHistLb()">ESC / fechar</div>
+  <div style="position:absolute;top:20px;right:28px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);cursor:pointer;" onclick="closeHistLb()">ESC / fechar</div>
   <div id="histLbSlides" style="display:flex;gap:16px;overflow-x:auto;max-width:90vw;padding:20px;"></div>
   <div style="display:flex;gap:12px;">
     <button class="btn btn-outline" id="histLbDownload">Baixar ZIP</button>
@@ -38,7 +38,7 @@ async function loadHistorico() {
     const rows = items.map(it => `
       <div class="table-row" onclick="openHistItem('${it.id}')">
         ${it.thumbnail ? `<img class="table-thumb" src="${it.thumbnail}" alt="">` : '<div class="table-thumb" style="background:var(--dark3);"></div>'}
-        <div class="table-col" style="flex:2;font-family:'Fraunces',serif;font-weight:700;font-size:14px;">${it.titulo || 'Carrossel'}</div>
+        <div class="table-col" style="flex:2;font-family:'Newsreader',serif;font-variation-settings:'opsz' 18;font-weight:400;font-size:15px;letter-spacing:-.005em;">${it.titulo || 'Carrossel'}</div>
         <div class="table-col gold" style="flex:1;">${it.pilar || ''}</div>
         <div class="table-col muted" style="flex:0 0 60px;text-align:center;">${it.total_slides}</div>
         <div class="table-col muted" style="flex:1;">${formatDate(it.timestamp)}</div>
