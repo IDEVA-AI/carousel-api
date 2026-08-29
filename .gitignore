@@ -7,3 +7,4 @@ _backup_pre_temas/
 *.bak
 .DS_Store
 session.json
+static/fotos/

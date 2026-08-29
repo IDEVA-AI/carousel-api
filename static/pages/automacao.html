@@ -71,7 +71,7 @@ async function renderKeywords(area) {
         <button class="btn btn-outline" style="flex:1;padding:14px;" onclick="kwData.push({keyword:'',reply:'',dm_sequence:'',ativo:true});renderKeywords(document.getElementById('autoContent'))">+ Adicionar keyword</button>
         <button class="btn btn-gold" style="flex:1;padding:14px;" onclick="saveKeywords()">Salvar keywords</button>
       </div>
-      <div id="kwStatus" style="margin-top:8px;font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);"></div>`;
+      <div id="kwStatus" style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);"></div>`;
   } catch(e) { area.innerHTML = '<div style="color:#e85050;">Erro ao carregar</div>'; }
 }
 async function saveKeywords() {
@@ -97,7 +97,7 @@ async function renderSequences(area) {
             <input type="checkbox" ${seq.ativo?'checked':''} onchange="seqData[${si}].ativo=this.checked" style="accent-color:var(--gold);">
             <div style="flex:1;">
               <div style="display:flex;gap:8px;margin-bottom:6px;">
-                <input type="text" value="${esc(seq.nome||'')}" onchange="seqData[${si}].nome=this.value" class="fi" style="font-family:'Fraunces',serif;font-weight:700;" placeholder="Nome da sequencia">
+                <input type="text" value="${esc(seq.nome||'')}" onchange="seqData[${si}].nome=this.value" class="fi" style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 18;font-weight:400;letter-spacing:-.005em;" placeholder="Nome da sequencia">
               </div>
               <div style="display:flex;gap:8px;">
                 <div style="flex:1;"><label class="fl">ID</label><input type="text" value="${esc(seq.id||'')}" onchange="seqData[${si}].id=this.value" class="fi fi-mono" style="font-size:11px;" placeholder="id_sequencia"></div>
@@ -111,7 +111,7 @@ async function renderSequences(area) {
             ${(seq.steps||[]).map((step,j) => `
               <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;">
                 <input type="number" value="${step.delay_minutes||0}" onchange="seqData[${si}].steps[${j}].delay_minutes=parseInt(this.value)" class="fi" style="max-width:70px;text-align:center;" title="Delay em minutos (0=imediata, 1440=24h)">
-                <span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);padding-top:10px;white-space:nowrap;">min</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);padding-top:10px;white-space:nowrap;">min</span>
                 <textarea onchange="seqData[${si}].steps[${j}].message=this.value" rows="2" class="fi">${esc(step.message||'')}</textarea>
                 <button style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;" onclick="seqData[${si}].steps.splice(${j},1);renderSequences(document.getElementById('autoContent'))">&#10005;</button>
               </div>`).join('')}
@@ -122,7 +122,7 @@ async function renderSequences(area) {
         <button class="btn btn-outline" style="flex:1;padding:14px;" onclick="seqData.push({id:'nova_'+Date.now(),nome:'Nova Sequencia',trigger_keyword:'',ativo:true,steps:[{delay_minutes:0,message:''}]});renderSequences(document.getElementById('autoContent'))">+ Nova sequencia</button>
         <button class="btn btn-gold" style="flex:1;padding:14px;" onclick="saveSequences()">Salvar sequencias</button>
       </div>
-      <div id="seqStatus" style="margin-top:8px;font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);"></div>`;
+      <div id="seqStatus" style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);"></div>`;
   } catch(e) { area.innerHTML = '<div style="color:#e85050;">Erro ao carregar</div>'; }
 }
 async function saveSequences() {
@@ -147,10 +147,10 @@ async function renderLeads(area) {
     const rows = leads.map(l => {
       const badge = l.status==='quente'?'badge-ok':l.status==='morno'?'badge-wait':'badge-err';
       return `<div class="table-row" style="cursor:default;">
-        <div style="flex:1;font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);">@${l.username}</div>
-        <div style="flex:0 0 80px;font-family:'Fraunces',serif;font-size:20px;font-weight:900;color:var(--paper);">${l.score}</div>
+        <div style="flex:1;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);">@${l.username}</div>
+        <div style="flex:0 0 80px;font-family:'Newsreader',serif;font-variation-settings:'opsz' 36;font-size:24px;font-weight:300;letter-spacing:-.014em;color:var(--paper);">${l.score}</div>
         <div style="flex:0 0 80px;"><span class="badge ${badge}">${l.status}</span></div>
-        <div style="flex:1;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);">${formatDate(l.last_seen)}</div>
+        <div style="flex:1;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">${formatDate(l.last_seen)}</div>
       </div>`;
     }).join('');
 
@@ -197,10 +197,10 @@ async function renderAnalytics(area) {
         ${posts.map(p => `
           <div class="table-row" ${p.permalink?`onclick="window.open('${p.permalink}','_blank')"`:''}>
             <div style="flex:2;font-size:12px;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.caption || 'Sem legenda'}</div>
-            <div style="flex:0 0 60px;font-family:'Fraunces',serif;font-weight:700;color:var(--paper);">${p.likes}</div>
-            <div style="flex:0 0 60px;font-family:'Fraunces',serif;font-weight:700;color:var(--paper);">${p.comments}</div>
+            <div style="flex:0 0 60px;font-family:'Newsreader',serif;font-variation-settings:'opsz' 18;font-weight:400;letter-spacing:-.005em;color:var(--paper);">${p.likes}</div>
+            <div style="flex:0 0 60px;font-family:'Newsreader',serif;font-variation-settings:'opsz' 18;font-weight:400;letter-spacing:-.005em;color:var(--paper);">${p.comments}</div>
             <div style="flex:0 0 80px;"><span class="badge badge-wait">${p.type==='VIDEO'?'Reel':p.type==='CAROUSEL_ALBUM'?'Carousel':'Image'}</span></div>
-            <div style="flex:1;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);">${formatDate(p.timestamp)}</div>
+            <div style="flex:1;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">${formatDate(p.timestamp)}</div>
           </div>`).join('')}
       </div>`;
   } catch(e) { area.innerHTML = '<div style="color:#e85050;">Erro ao carregar analytics</div>'; }
@@ -224,9 +224,9 @@ async function renderLogs(area) {
           const badge = log.type.includes('match') ? 'badge-ok' : 'badge-wait';
           return `<div class="table-row" style="cursor:default;">
             <div style="flex:0 0 120px;"><span class="badge ${badge}">${log.type.replace('comment_','')}</span></div>
-            <div style="flex:0 0 100px;font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);">@${log.username||''}</div>
+            <div style="flex:0 0 100px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);">@${log.username||''}</div>
             <div style="flex:1;font-size:12px;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${log.text||log.keyword||''}</div>
-            <div style="flex:0 0 100px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);">${formatDate(log.timestamp)}</div>
+            <div style="flex:0 0 100px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">${formatDate(log.timestamp)}</div>
           </div>`;
         }).join('')}
       </div>`;

@@ -19,20 +19,27 @@ Labels: só existem se legíveis — mínimo L1 (26px render ≈ 9px phone).
 Elementos repetidos (sig, progress): posição fixa — absolute, bottom constante.
 """
 
+# ─── PADRÃO DE MARCA ──────────────────────────────────────────────────────────
+# O novo padrão do carrossel é a linguagem jkarv.in:
+# Cartografia Sistêmica em Grafite, implementada como operacional_mix/editorial.
+DEFAULT_THEME = "operacional_mix"
+DEFAULT_SLIDE_THEME = "operacional"
+DEFAULT_VISUAL = "editorial"
+
 # ─── CSS BASE ─────────────────────────────────────────────────────────────────
 BASE_CSS = """
 :root {
-  --ink:        #0e0c0a;
-  --paper:      #f4f0e8;
-  --gold:       #b8873a;
-  --gold-light: #e8d5b0;
-  --dark2:      #1a1714;
-  --dark3:      #2a2520;
-  --blood:      #3d1010;
-  --rust:       #6b2d1f;
-  --gold-dark:  #8a6228;
-  --warm-gray:  #7a7268;
-  --muted:      rgba(244,240,232,0.5);
+  --ink:        #1F252C;
+  --paper:      #EEF3F6;
+  --gold:       #C62127;
+  --gold-light: #EEF3F6;
+  --dark2:      #171C22;
+  --dark3:      #2A3139;
+  --blood:      #4D1E25;
+  --rust:       #7B171D;
+  --gold-dark:  #7B171D;
+  --warm-gray:  #878C91;
+  --muted:      rgba(238,243,246,0.48);
 
   /* tokens de espaçamento */
   --sp1: 16px;
@@ -84,7 +91,7 @@ html, body {
   background: radial-gradient(
     ellipse at center,
     transparent 40%,
-    rgba(14,12,10,0.35) 100%
+    rgba(31,37,44,0.35) 100%
   );
 }
 
@@ -143,9 +150,9 @@ html, body {
   position: absolute;
   inset: 0;
   background: linear-gradient(160deg,
-    rgba(14,12,10,0.68) 0%,
-    rgba(14,12,10,0.50) 45%,
-    rgba(14,12,10,0.65) 100%);
+    rgba(31,37,44,0.68) 0%,
+    rgba(31,37,44,0.50) 45%,
+    rgba(31,37,44,0.65) 100%);
 }
 /* Color grading — tint quente nas sombras */
 .bg-img::before {
@@ -153,15 +160,15 @@ html, body {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-    rgba(184,135,58,0.06) 0%,
+    rgba(198,33,39,0.06) 0%,
     rgba(107,45,31,0.10) 100%);
   mix-blend-mode: color;
   z-index: 1;
 }
 .bg-grid {
   background-image:
-    linear-gradient(rgba(184,135,58,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(184,135,58,0.035) 1px, transparent 1px);
+    linear-gradient(rgba(198,33,39,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(198,33,39,0.035) 1px, transparent 1px);
   background-size: 80px 80px;
 }
 
@@ -209,7 +216,7 @@ h3 {
   font-family: 'DM Sans', sans-serif;
   font-size: 44px;
   line-height: 1.55;           /* 44 × 1.55 = 68px — espaçamento confortável */
-  color: rgba(244,240,232,0.82);
+  color: rgba(238,243,246,0.82);
   font-weight: 300;
   letter-spacing: -0.01em;
   max-width: 860px;
@@ -223,7 +230,7 @@ h3 {
   font-size: 26px;             /* ≈ 9px em celular — mínimo legível */
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(184,135,58,0.65);
+  color: rgba(198,33,39,0.65);
   line-height: 1.4;
 }
 
@@ -232,7 +239,7 @@ h3 {
   font-family: 'DM Mono', monospace;
   font-size: 24px;
   letter-spacing: 0.18em;
-  color: rgba(244,240,232,0.22);
+  color: rgba(238,243,246,0.22);
 }
 
 /* Helpers */
@@ -251,7 +258,7 @@ h3 {
 .reveal-bar-full {
   width: 100%;
   height: 1px;
-  background: rgba(184,135,58,0.25);
+  background: rgba(198,33,39,0.25);
   flex-shrink: 0;
 }
 
@@ -329,7 +336,7 @@ h3 {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(244,240,232,0.18);
+  background: rgba(238,243,246,0.18);
   flex-shrink: 0;
 }
 .dot.active {
@@ -341,7 +348,7 @@ h3 {
   position: absolute;
   bottom: 0; left: 0; right: 0;
   height: 2px;
-  background: rgba(244,240,232,0.06);
+  background: rgba(238,243,246,0.06);
   z-index: 10;
 }
 .progress-line-fill {
@@ -364,7 +371,7 @@ h3 {
   font-family: 'Fraunces', serif;
   font-size: 160px;
   font-weight: 900;
-  color: rgba(184,135,58,0.10);
+  color: rgba(198,33,39,0.10);
   line-height: 0.7;
   user-select: none;
   margin-bottom: -16px;
@@ -407,8 +414,8 @@ h3 {
   border: 1px solid rgba(255,255,255,0.07);
 }
 .versus-col.sim {
-  background: rgba(184,135,58,0.09);
-  border: 1px solid rgba(184,135,58,0.28);
+  background: rgba(198,33,39,0.09);
+  border: 1px solid rgba(198,33,39,0.28);
 }
 .versus-tag {
   font-family: 'DM Mono', monospace;
@@ -416,7 +423,7 @@ h3 {
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
-.versus-col.nao .versus-tag { color: rgba(244,240,232,0.28); }
+.versus-col.nao .versus-tag { color: rgba(238,243,246,0.28); }
 .versus-col.sim .versus-tag { color: var(--gold); }
 .versus-label {
   font-family: 'Fraunces', serif;
@@ -427,7 +434,7 @@ h3 {
   max-width: 820px;
 }
 .versus-col.nao .versus-label {
-  color: rgba(244,240,232,0.35);
+  color: rgba(238,243,246,0.35);
   text-decoration: line-through;
   text-decoration-color: rgba(255,255,255,0.12);
 }
@@ -445,7 +452,7 @@ h3 {
   align-items: flex-start;
   gap: var(--sp2);
   padding: var(--sp3) 0;
-  border-bottom: 1px solid rgba(244,240,232,0.07);
+  border-bottom: 1px solid rgba(238,243,246,0.07);
   text-align: left;
   width: 100%;
 }
@@ -465,7 +472,7 @@ h3 {
   font-size: 42px;
   font-weight: 300;
   line-height: 1.45;           /* 42 × 1.45 = 61px */
-  color: rgba(244,240,232,0.85);
+  color: rgba(238,243,246,0.85);
   letter-spacing: -0.01em;
   max-width: 820px;
 }
@@ -479,7 +486,7 @@ h3 {
   line-height: 1.22;
   letter-spacing: -0.015em;
   padding-top: var(--sp3);
-  border-top: 2px solid rgba(184,135,58,0.4);
+  border-top: 2px solid rgba(198,33,39,0.4);
   max-width: 860px;
 }
 
@@ -487,7 +494,7 @@ h3 {
 .cta-divider {
   width: 100%;
   height: 1px;
-  background: rgba(184,135,58,0.22);
+  background: rgba(198,33,39,0.22);
 }
 
 /* == CONTINUIDADE */
@@ -497,7 +504,7 @@ h3 {
   top: 80px;
   bottom: 80px;
   width: 4px;
-  background: linear-gradient(to bottom, transparent 0%, rgba(184,135,58,0.55) 18%, rgba(184,135,58,0.55) 82%, transparent 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(198,33,39,0.55) 18%, rgba(198,33,39,0.55) 82%, transparent 100%);
   z-index: 10;
 }
 .swipe-cue {
@@ -516,12 +523,12 @@ h3 {
   font-size: 18px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(184,135,58,0.40);
+  color: rgba(198,33,39,0.40);
   line-height: 1;
 }
 .swipe-cue-arrow {
   font-size: 40px;
-  color: rgba(184,135,58,0.58);
+  color: rgba(198,33,39,0.58);
   line-height: 1;
 }
 """
@@ -700,7 +707,7 @@ THEME_CSS = {
 # ─── HELPERS ──────────────────────────────────────────────────────────────────
 _FONT_LINK = '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">'
 
-def _html(body: str, theme: str = 'dark', visuals_html: str = '') -> str:
+def _html(body: str, theme: str = DEFAULT_SLIDE_THEME, visuals_html: str = '') -> str:
     theme_override = THEME_CSS.get(theme, '')
     visuals_css = ''
     if visuals_html:
@@ -750,7 +757,7 @@ def _slide_bg_html(imagem_url: str | None) -> str:
         return ""
     return f'<div class="bg-img" style="background-image:url(\'{imagem_url}\')"></div>'
 
-def _dark_bg(imagem_url: str | None, theme: str = 'dark') -> str:
+def _dark_bg(imagem_url: str | None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     """Fundo do slide — imagem ou fallback gradient temático."""
     if imagem_url:
         return f'<div class="bg-img" style="background-image:url(\'{imagem_url}\')"></div>'
@@ -775,7 +782,7 @@ def _swipe_cue():
 # ─── COVER ────────────────────────────────────────────────────────────────────
 # Centrado: headline curto (≤ 5 palavras) + subtitle (1 italic por slide)
 # Sig aparece no cover porque é o cartão de visita do criador
-def slide_cover(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark") -> str:
+def slide_cover(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline = data.get("headline", "").replace("\n", "<br>")
     subtitle = data.get("subtitle", "")
     eyebrow  = data.get("eyebrow", "")
@@ -801,7 +808,7 @@ def slide_cover(data: dict, imagem_url: str | None = None, avatar_url: str | Non
 
 # ─── HOOK ─────────────────────────────────────────────────────────────────────
 # Esquerda: headline médio (≤ 7 palavras) + body + 1 destaque italic
-def slide_hook(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark") -> str:
+def slide_hook(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline = data.get("headline", "").replace("\n", "<br>")
     body_txt = data.get("body", "").replace("\n", "<br>")
     destaque = data.get("destaque", "")
@@ -828,7 +835,7 @@ def slide_hook(data: dict, imagem_url: str | None = None, avatar_url: str | None
 
 # ─── CORPO ────────────────────────────────────────────────────────────────────
 # Esquerda: slide-num (L1) + h3 + linha + body + destaque (opcional)
-def slide_corpo(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark") -> str:
+def slide_corpo(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline = data.get("headline", "").replace("\n", "<br>")
     body_txt = data.get("body", "").replace("\n", "<br>")
     destaque = data.get("destaque", "")
@@ -853,7 +860,7 @@ def slide_corpo(data: dict, imagem_url: str | None = None, avatar_url: str | Non
 
 # ─── DADO ─────────────────────────────────────────────────────────────────────
 # Centrado: número enorme + label (L1) + corpo de texto
-def slide_dado(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark") -> str:
+def slide_dado(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     numero   = data.get("numero", "—")
     label    = data.get("label", "")
     body_txt = data.get("body", "").replace("\n", "<br>")
@@ -875,7 +882,7 @@ def slide_dado(data: dict, imagem_url: str | None = None, avatar_url: str | None
 
 # ─── QUOTE ────────────────────────────────────────────────────────────────────
 # Centrado: aspas decorativas + quote (todo italic) + atribuição (L1)
-def slide_quote(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark") -> str:
+def slide_quote(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     quote_txt = data.get("quote", "").replace("\n", "<br>")
     attr      = data.get("atribuicao", "Julio Carvalho")
     index, total = data.get("index", 5), data.get("total", 7)
@@ -895,7 +902,7 @@ def slide_quote(data: dict, imagem_url: str | None = None, avatar_url: str | Non
 
 # ─── VERSUS ───────────────────────────────────────────────────────────────────
 # Esquerda: cards empilhados + body explicativo embaixo
-def slide_versus(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark") -> str:
+def slide_versus(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     label_nao = data.get("label_nao", "").replace("\n", "<br>")
     label_sim = data.get("label_sim", "").replace("\n", "<br>")
     body_txt  = data.get("body", "").replace("\n", "<br>")
@@ -926,7 +933,7 @@ def slide_versus(data: dict, imagem_url: str | None = None, avatar_url: str | No
 
 # ─── DIAGNÓSTICO ──────────────────────────────────────────────────────────────
 # Esquerda: h3 + linha + itens numerados (max 3) + conclusão italic
-def slide_diagnostico(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark") -> str:
+def slide_diagnostico(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline  = data.get("headline", "").replace("\n", "<br>")
     itens     = data.get("itens", [])[:3]
     conclusao = data.get("conclusao", "").replace("\n", "<br>")
@@ -956,7 +963,7 @@ def slide_diagnostico(data: dict, imagem_url: str | None = None, avatar_url: str
 
 # ─── CTA ──────────────────────────────────────────────────────────────────────
 # Centrado: label (L1) + h2 + sub + divisor + sig (sig aparece aqui também)
-def slide_cta(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark") -> str:
+def slide_cta(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline = data.get("headline", "").replace("\n", "<br>")
     sub      = data.get("sub", "")
     index, total = data.get("index", 7), data.get("total", 7)
@@ -983,7 +990,7 @@ def slide_cta(data: dict, imagem_url: str | None = None, avatar_url: str | None 
 # ─── COVER FOTO ──────────────────────────────────────────────────────────────
 # Layout premium: foto pessoal à direita, shape dourado, texto à esquerda
 
-def slide_cover_foto(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = 'dark') -> str:
+def slide_cover_foto(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline = data.get("headline", "").replace("\n", "<br>")
     subtitle = data.get("subtitle", "")
     eyebrow  = data.get("eyebrow", "")
@@ -1038,7 +1045,7 @@ def slide_cover_foto(data: dict, imagem_url: str | None = None, avatar_url: str 
 # ─── HOOK FOTO ───────────────────────────────────────────────────────────────
 # Layout premium: foto à esquerda menor, texto à direita com bullet points
 
-def slide_hook_foto(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = 'dark') -> str:
+def slide_hook_foto(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline = data.get("headline", "").replace("\n", "<br>")
     subtitle = data.get("subtitle", "")
     pontos_nao = data.get("pontos_nao", [])
@@ -1116,7 +1123,7 @@ def slide_hook_foto(data: dict, imagem_url: str | None = None, avatar_url: str |
 # ─── DIAGNOSTICO VISUAL ──────────────────────────────────────────────────────
 # Flowchart vertical: nós com texto dos itens → diamante conclusão
 
-def slide_diagnostico_visual(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = 'dark') -> str:
+def slide_diagnostico_visual(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline  = data.get("headline", "")
     itens     = data.get("itens", [])[:3]
     conclusao = data.get("conclusao", "")
@@ -1213,7 +1220,7 @@ def slide_diagnostico_visual(data: dict, imagem_url: str | None = None, avatar_u
 # ─── DADO VISUAL ─────────────────────────────────────────────────────────────
 # Gauge circular grande com número integrado + label + contexto embaixo
 
-def slide_dado_visual(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = 'dark') -> str:
+def slide_dado_visual(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     import math, re
     numero = data.get("numero", "—")
     label  = data.get("label", "")
@@ -1295,7 +1302,7 @@ def slide_dado_visual(data: dict, imagem_url: str | None = None, avatar_url: str
 # ─── VERSUS VISUAL ───────────────────────────────────────────────────────────
 # Dois blocos visuais com ícones: X (riscado) vs Check (destaque)
 
-def slide_versus_visual(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = 'dark') -> str:
+def slide_versus_visual(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     label_nao = data.get("label_nao", "")
     label_sim = data.get("label_sim", "")
     body_txt  = data.get("body", "").replace("\n", "<br>")
@@ -1362,7 +1369,7 @@ def slide_versus_visual(data: dict, imagem_url: str | None = None, avatar_url: s
 # ─── HOOK VISUAL ─────────────────────────────────────────────────────────────
 # Headline + body como cards visuais estruturados com destaque em bloco
 
-def slide_hook_visual(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = 'dark') -> str:
+def slide_hook_visual(data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME) -> str:
     headline = data.get("headline", "").replace("\n", "<br>")
     body_txt = data.get("body", "")
     destaque = data.get("destaque", "")
@@ -1425,7 +1432,7 @@ SLIDE_BUILDERS = {
 }
 
 
-def build_slide(slide_data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = "dark", visuals_html: str = "") -> str:
+def build_slide(slide_data: dict, imagem_url: str | None = None, avatar_url: str | None = None, theme: str = DEFAULT_SLIDE_THEME, visuals_html: str = "") -> str:
     tipo = slide_data.get("tipo", "corpo")
     fn   = SLIDE_BUILDERS.get(tipo, slide_corpo)
     html = fn(slide_data, imagem_url=imagem_url, avatar_url=avatar_url, theme=theme)
@@ -1527,7 +1534,7 @@ def _alignment_override_css(align_h: str, align_v: str) -> str:
     return "\n".join(rules)
 
 
-def build_all_slides(carrossel: dict, avatar_url: str | None = None, theme: str = "dark", visual: str = "none", align_h: str = "auto", align_v: str = "auto") -> list[str]:
+def build_all_slides(carrossel: dict, avatar_url: str | None = None, theme: str = DEFAULT_THEME, visual: str = DEFAULT_VISUAL, align_h: str = "auto", align_v: str = "auto") -> list[str]:
     imagem_url  = carrossel.get("imagem_url")
     slides_data = carrossel.get("slides", [])
     total = len(slides_data)

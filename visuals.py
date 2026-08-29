@@ -64,13 +64,13 @@ COLORS = {
 def _c(theme: str) -> dict:
     if theme == "operacional_mix":
         return COLORS["operacional"]
-    return COLORS.get(theme, COLORS["dark"])
+    return COLORS.get(theme, COLORS["operacional"])
 
 
 # ─── LINHAS DE CONSTRUÇÃO ────────────────────────────────────────────────────
 # Grid editorial com linhas douradas sutis — sensação de "design de estúdio"
 
-def construction_lines(theme: str = "dark") -> str:
+def construction_lines(theme: str = "operacional") -> str:
     """Grid de construção com proporção áurea. Para covers e CTAs."""
     c = _c(theme)
     golden = 0.618
@@ -107,7 +107,7 @@ def construction_lines(theme: str = "dark") -> str:
 # ─── CROSSHAIR / FOCO ───────────────────────────────────────────────────────
 # Elemento de foco visual — "mira" sobre o ponto central do conteúdo
 
-def crosshair(cx: int = 540, cy: int = 600, size: int = 120, theme: str = "dark") -> str:
+def crosshair(cx: int = 540, cy: int = 600, size: int = 120, theme: str = "operacional") -> str:
     """Crosshair decorativo. Posição customizável."""
     c = _c(theme)
     hs = size // 2
@@ -129,7 +129,7 @@ def crosshair(cx: int = 540, cy: int = 600, size: int = 120, theme: str = "dark"
 # ─── ACCENT STROKES ──────────────────────────────────────────────────────────
 # Linhas dinâmicas que criam movimento e direção visual
 
-def accent_strokes(variant: str = "diagonal", theme: str = "dark") -> str:
+def accent_strokes(variant: str = "diagonal", theme: str = "operacional") -> str:
     """Linhas de acento. Variantes: diagonal, horizontal, radial."""
     c = _c(theme)
 
@@ -165,7 +165,7 @@ def accent_strokes(variant: str = "diagonal", theme: str = "dark") -> str:
 # ─── SHAPE GEOMÉTRICO ────────────────────────────────────────────────────────
 # Formas abstratas que reforçam emoção sem explicar
 
-def geometric_shape(variant: str = "triangle", theme: str = "dark") -> str:
+def geometric_shape(variant: str = "triangle", theme: str = "operacional") -> str:
     """Shapes geométricos decorativos. Variantes: triangle, diamond, arc."""
     c = _c(theme)
 
@@ -203,7 +203,7 @@ def geometric_shape(variant: str = "triangle", theme: str = "dark") -> str:
 # ─── BRACKETS / MARCADORES ───────────────────────────────────────────────────
 # Colchetes e marcadores que "enquadram" o conteúdo
 
-def brackets(y_start: int = 300, y_end: int = 900, theme: str = "dark") -> str:
+def brackets(y_start: int = 300, y_end: int = 900, theme: str = "operacional") -> str:
     """Colchetes laterais que enquadram a zona de conteúdo."""
     c = _c(theme)
     bw = 20  # largura do bracket
@@ -226,7 +226,7 @@ def brackets(y_start: int = 300, y_end: int = 900, theme: str = "dark") -> str:
 # ─── NÚMERO EDITORIAL ────────────────────────────────────────────────────────
 # Número gigante de fundo — reforça hierarquia e ritmo
 
-def bg_number(number: str = "01", theme: str = "dark") -> str:
+def bg_number(number: str = "01", theme: str = "operacional") -> str:
     """Número grande semi-transparente no fundo."""
     c = _c(theme)
 
@@ -242,7 +242,7 @@ def bg_number(number: str = "01", theme: str = "dark") -> str:
 # Borda direita do slide N conecta com borda esquerda do slide N+1.
 # Cada função retorna (saída_direita, entrada_esquerda) — par de SVGs.
 
-def continuity_circle(cy: int = 720, r: int = 200, theme: str = "dark") -> tuple[str, str]:
+def continuity_circle(cy: int = 720, r: int = 200, theme: str = "operacional") -> tuple[str, str]:
     """Círculo partido: metade direita no slide atual, metade esquerda no próximo."""
     c = _c(theme)
 
@@ -261,7 +261,7 @@ def continuity_circle(cy: int = 720, r: int = 200, theme: str = "dark") -> tuple
     return right_half, left_half
 
 
-def continuity_line(y1: int = 400, y2: int = 1000, theme: str = "dark") -> tuple[str, str]:
+def continuity_line(y1: int = 400, y2: int = 1000, theme: str = "operacional") -> tuple[str, str]:
     """Linha diagonal que sai do slide atual e entra no próximo."""
     c = _c(theme)
 
@@ -278,7 +278,7 @@ def continuity_line(y1: int = 400, y2: int = 1000, theme: str = "dark") -> tuple
     return right_exit, left_enter
 
 
-def continuity_arc(cy: int = 800, r: int = 350, theme: str = "dark") -> tuple[str, str]:
+def continuity_arc(cy: int = 800, r: int = 350, theme: str = "operacional") -> tuple[str, str]:
     """Arco grande que sangra entre slides."""
     c = _c(theme)
 
@@ -299,7 +299,7 @@ def continuity_arc(cy: int = 800, r: int = 350, theme: str = "dark") -> tuple[st
     return right_exit, left_enter
 
 
-def continuity_bracket(y_start: int = 300, y_end: int = 1100, theme: str = "dark") -> tuple[str, str]:
+def continuity_bracket(y_start: int = 300, y_end: int = 1100, theme: str = "operacional") -> tuple[str, str]:
     """Bracket/colchete que abre num slide e fecha no próximo."""
     c = _c(theme)
 
@@ -334,7 +334,7 @@ CONTINUITY_SEQUENCE = [
 
 # ─── COMPOSIÇÕES (combinações prontas) ───────────────────────────────────────
 
-def cover_visuals(theme: str = "dark") -> str:
+def cover_visuals(theme: str = "operacional") -> str:
     """Composição visual para cover: construction lines + crop marks + diagonais."""
     return (
         construction_lines(theme)
@@ -342,7 +342,7 @@ def cover_visuals(theme: str = "dark") -> str:
     )
 
 
-def hook_visuals(index: int = 2, theme: str = "dark") -> str:
+def hook_visuals(index: int = 2, theme: str = "operacional") -> str:
     """Composição visual para hook: número editorial + brackets."""
     return (
         bg_number(f"{index:02d}", theme)
@@ -350,7 +350,7 @@ def hook_visuals(index: int = 2, theme: str = "dark") -> str:
     )
 
 
-def corpo_visuals(index: int = 3, theme: str = "dark") -> str:
+def corpo_visuals(index: int = 3, theme: str = "operacional") -> str:
     """Composição visual para corpo: número + shape geométrico."""
     shapes = ["triangle", "diamond", "arc"]
     shape = shapes[(index - 1) % len(shapes)]
@@ -360,7 +360,7 @@ def corpo_visuals(index: int = 3, theme: str = "dark") -> str:
     )
 
 
-def dado_visuals(theme: str = "dark") -> str:
+def dado_visuals(theme: str = "operacional") -> str:
     """Composição visual para dado: radial + crosshair."""
     return (
         accent_strokes("radial", theme)
@@ -368,7 +368,7 @@ def dado_visuals(theme: str = "dark") -> str:
     )
 
 
-def cta_visuals(theme: str = "dark") -> str:
+def cta_visuals(theme: str = "operacional") -> str:
     """Composição visual para CTA: construction lines + arco."""
     return (
         construction_lines(theme)

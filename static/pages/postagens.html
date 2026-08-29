@@ -38,7 +38,7 @@ async function loadPostagens() {
       return `<div class="table-row" ${p.permalink ? `onclick="window.open('${p.permalink}','_blank')"` : ''}>
         ${p.preview ? `<img class="table-thumb" src="${p.preview}" alt="" onerror="this.style.display='none'">` : '<div class="table-thumb" style="background:var(--dark3);"></div>'}
         <div class="table-col" style="flex:2;">
-          <div style="font-family:'Fraunces',serif;font-size:14px;font-weight:700;">${esc(p.titulo || '')}</div>
+          <div style="font-family:'Newsreader',serif;font-variation-settings:'opsz' 18;font-size:15px;font-weight:400;letter-spacing:-.005em;">${esc(p.titulo || '')}</div>
           <div style="font-size:11px;color:var(--muted);margin-top:4px;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.caption || '')}</div>
         </div>
         <div class="table-col gold" style="flex:1;">${esc(p.pilar || '')}</div>

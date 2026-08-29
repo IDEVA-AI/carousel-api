@@ -83,7 +83,7 @@ class RenderizarRequest(BaseModel):
     avatar_url: str | None = None
     estilo: str = "operacional_mix"
     foto_url: str | None = None
-    visual: str = "none"
+    visual: str = "editorial"
     align_h: str = "auto"  # auto | left | center | right
     align_v: str = "auto"  # auto | top | middle | bottom
 
@@ -618,17 +618,17 @@ def instagram_quota():
 
 # ─── BASE DE CONTEÚDO API ─────────────────────────────────────────────────────
 
-# ─── POST FORMATS (tweet, feed single, story) ────────────────────────────────
+# ─── POST FORMATS (feed single, story) ───────────────────────────────────────
 
 @app.post("/api/post/render")
 async def render_post_endpoint(payload: dict):
-    """Renderiza um post em formato específico (tweet, feed_single, story)."""
+    """Renderiza um post em formato específico (feed_single, story)."""
     from post_builder import render_post, FORMAT_BUILDERS
     import base64 as b64mod
 
-    formato = payload.get("formato", "tweet")
+    formato = payload.get("formato", "feed_single")
     data = payload.get("data", {})
-    theme = payload.get("theme", "dark")
+    theme = payload.get("theme", "operacional")
 
     if formato not in FORMAT_BUILDERS:
         raise HTTPException(status_code=400, detail=f"Formato '{formato}' nao existe. Disponiveis: {list(FORMAT_BUILDERS.keys())}")
@@ -658,7 +658,7 @@ def list_formatos():
     from post_builder import FORMAT_BUILDERS, FORMAT_DIMENSIONS
     return {
         "formatos": [
-            {"id": k, "dimensions": FORMAT_DIMENSIONS.get(k, [1080, 1080])}
+            {"id": k, "dimensions": FORMAT_DIMENSIONS.get(k, [1080, 1440])}
             for k in FORMAT_BUILDERS
         ]
     }
